@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The James Bus Transportational Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The James Bus Transportational Services</h1>
+            <div class="logo">
+                <span class="logo-the">The</span>
+                <span class="logo-james">JAMES</span>
+            </div>
+        </header>
+        
+        <main>
+            <div class="bus-info">
+                <div class="info-box">
+                    <h2>Current Stop:</h2>
+                    <p class="stop-name current-stop-name">The James</p>
+                </div>
+                
+                <div class="info-box">
+                    <h2>Next Stop:</h2>
+                    <p class="stop-name next-stop-name">James Cabell Library</p>
+                </div>
+            </div>
+            
+            <div class="booking-section">
+                <a href="{{ url_for('book_ride') }}" class="book-button">Book a ride</a>
+            </div>
+            
+            <div id="bus-route-section" class="bus-route-section">
+                <h2>Bus Route Map</h2>
+                <div id="bus-route-map" class="bus-route-map"></div>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='bus_updates.js') }}"></script>
+    <script src="{{ url_for('static', filename='bus_route.js') }}"></script>
+</body>
+</html>
+

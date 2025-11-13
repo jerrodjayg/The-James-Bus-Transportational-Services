@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Ride - The James Bus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The James Bus Transportational Services</h1>
+            <div class="logo">
+                <span class="logo-the">The</span>
+                <span class="logo-james">JAMES</span>
+            </div>
+        </header>
+        
+        <main>
+            <div class="bus-info">
+                <div class="info-box">
+                    <h2>Current Stop:</h2>
+                    <p class="stop-name current-stop-name">The James</p>
+                </div>
+                
+                <div class="info-box">
+                    <h2>Next Stop:</h2>
+                    <p class="stop-name next-stop-name">James Cabell Library</p>
+                </div>
+            </div>
+            
+            <div class="booking-section">
+                <h2>Book a ride</h2>
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <form method="POST" class="booking-form">
+                    {% if step == 'v_number' %}
+                        <div class="form-group">
+                            <label for="v_number">What is your V number?</label>
+                            <input type="text" 
+                                   id="v_number" 
+                                   name="v_number" 
+                                   value="{{ v_number or '' }}" 
+                                   placeholder="Enter your V number"
+                                   required 
+                                   autofocus
+                                   maxlength="9">
+                        </div>
+                        <input type="hidden" name="step" value="v_number">
+                        <button type="submit" class="submit-button">Continue</button>
+                    
+                    {% elif step == 'guest_count' %}
+                        <div class="form-group">
+                            <p class="info-text">V Number: <strong>{{ v_number }}</strong></p>
+                            <label for="guest_count">How many guests are you bringing?</label>
+                            <input type="number" 
+                                   id="guest_count" 
+                                   name="guest_count" 
+                                   value="{{ guest_count or '0' }}" 
+                                   min="0" 
+                                   max="1" 
+                                   required 
+                                   autofocus>
+                            <small class="help-text">Maximum 1 guest allowed</small>
+                        </div>
+                        <input type="hidden" name="step" value="guest_count">
+                        <button type="submit" class="submit-button">Continue</button>
+                    
+                    {% elif step == 'guest_name' %}
+                        <div class="form-group">
+                            <p class="info-text">V Number: <strong>{{ v_number }}</strong></p>
+                            <p class="info-text">Guests: <strong>{{ guest_count }}</strong></p>
+                            <label for="guest_name">What is the name of the guest?</label>
+                            <input type="text" 
+                                   id="guest_name" 
+                                   name="guest_name" 
+                                   placeholder="Enter guest name"
+                                   required 
+                                   autofocus>
+                        </div>
+                        <input type="hidden" name="step" value="guest_name">
+                        <button type="submit" class="submit-button">Complete Booking</button>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('index') }}" class="cancel-link">Cancel</a>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='bus_updates.js') }}"></script>
+</body>
+</html>
+
